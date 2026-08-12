@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio — Phuong Anh Bui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Be Vietnam Pro', sans-serif; background: #BEBEBE; -webkit-font-smoothing: antialiased; }
+img { display: block; }
+.page { width: 841px; margin: 0 auto; background: #fff; overflow: hidden; }
+
+/* ══════════════════════════════════════
+   1. HEADER — thẻ trắng lớn chứa PORTFOLIO
+══════════════════════════════════════ */
+.hdr {
+  width: 841px;
+  background: #fff;
+  padding: 30px 22px 44px;
+  position: relative;
+}
+
+/* thẻ trắng bo góc — shadow mờ nhẹ */
+.hdr-card {
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 2px 18px rgba(0,0,0,0.09), 0 1px 4px rgba(0,0,0,0.05);
+  padding: 120px;
+  position: relative;
+  overflow: visible;   /* tape cần tràn ra ngoài card */
+}
+
+.hdr-category {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+/* wordmark PORTFOLIO */
+.hdr-wordmark {
+  width: 100%;
+  max-width: 700px;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+/*
+  Nhãn dán: name_background.png = hình cam (không có text)
+  → dùng position:relative làm vỏ chứa img + text overlay.
+  Vị trí: đè lên phần cuối chữ PORTFOLIO (phía phải-dưới).
+*/
+.hdr-sticker-wrap {
+  position: absolute;
+  right: 28px;
+  bottom: 55px;
+  z-index: 3;
+}
+
+/* nhãn cam: img nền + 2 text overlay bên trong */
+.hdr-sticker-inner {
+  position: relative;
+  display: inline-block;
+}
+
+.hdr-sticker-img {
+  width: 300px;
+  display: block;
+}
+
+/* overlay bên trong sticker: tên trái, năm phải */
+.hdr-sticker-texts {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 0 14px;
+  pointer-events: none;
+}
+
+.hdr-sticker-name {
+  font-size: 11px;
+  font-weight: 800;
+  margin-left: 32px;
+  color: #fff;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.hdr-year {
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.5px;
+  margin-right: 35px;
+  margin-bottom: 10px;
+}
+
+/* star.png — góc dưới trái của name_background */
+.hdr-star {
+    position: absolute;
+    bottom: 17px;
+    width: 52px;
+    z-index: 4;
+    right: 4px;
+}
+
+/* mũi tên con trỏ đen */
+.hdr-cursor {
+  position: absolute;
+  right: 38px;
+  bottom: 62px;
+  width: 0; height: 0;
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+  border-left: 18px solid #1A1A1A;
+  z-index: 2;
+}
+
+/* Băng keo đỏ (image.png) — rộng hơn, nằm tại đường viền bottom */
+.hdr-tape {
+    position: absolute;
+    bottom: -37px;
+    left: 50%;
+    transform: translateX(-30%);
+    width: 181px;
+    z-index: 5;
+}
+
+/* ══════════════════════════════════════
+   2. TICKER — băng chạy đỏ
+══════════════════════════════════════ */
+.ticker {
+  width: 841px;
+  height: 44px;
+  background: #E63428;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.creative-line{
+  background: #f2f2f2;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 22s linear infinite;
+  flex-shrink: 0;
+}
+
+.ticker-item {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   3. INFO — spec từ Figma node 64:77
+   Section bg: #f2f2f2
+   Orange banner: top=156px h=196px + caro 39px
+   Avatar: left=30px top=47px w=321 h=363
+   Bio card: left=394px top=138px w=404 h=233 r=20
+   Resume strip: bottom h=58px
+══════════════════════════════════════ */
+.info {
+  position: relative;
+  width: 841px;
+  height: 458px;
+  background: #f2f2f2;
+  overflow: visible;
+}
+
+/* băng cam + lưới caro — full width, giữa section */
+.info-banner {
+  position: absolute;
+  left: 0; right: 0;
+  top: 156px;
+  height: 196px;
+  background: #ec3e28;
+  z-index: 1;
+}
+.info-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(255,255,255,0.18) 0, rgba(255,255,255,0.18) 1px,
+      transparent 1px, transparent 39px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.18) 0, rgba(255,255,255,0.18) 1px,
+      transparent 1px, transparent 39px
+    );
+  pointer-events: none;
+}
+
+/* cột trái — avatar đặt tại x=30, y=47 */
+.info-photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 394px;
+  bottom: 58px;
+  z-index: 2;
+}
+
+/* avatar frame: w=262 h=340, đặt tại x=30 y=47 trong cột trái */
+.info-avatar-frame {
+  position: absolute;
+  left: 30px;
+  top: 47px;
+  width: 300px;
+  height: 340px;
+}
+
+/* avatar_background.png: tờ giấy trắng nghiêng, nhô 18px đều 4 phía */
+.info-avatar-bg {
+  position: absolute;
+  top: -18px;
+  left: -38px;
+  width: calc(100% + 56px);
+  height: calc(100% + 54px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* avatar ảnh đè lên giấy, viền trắng 5px */
+.info-avatar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  z-index: 2;
+  display: block;
+}
+
+/* bio card — x=394 y=138 w=404 h=233 r=20 */
+.info-body {
+  position: absolute;
+  left: 394px;
+  top: 138px;
+  width: 404px;
+  min-height: 233px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 24px 28px;
+  box-sizing: border-box;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.info-bio {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #444;
+  font-style: italic;
+}
+
+.info-bio strong {
+  font-style: normal;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+/* ══════════════════════════════════════
+   4. INSIGHTS — băng dưới info
+══════════════════════════════════════ */
+.insights {
+  width: 841px;
+  background: #fff;
+  padding: 0 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.insights img {
+  width: 100%;
+  display: block;
+}
+
+/* insights-divider: nền đỏ (layer_under_info.png) + nút Resume bằng ảnh */
+.insights-divider {
+  width: 841px;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.insights-divider > img {
+  width: 100%;
+  display: block;
+  padding: 20px;
+}
+
+/* Resume button: nằm absolute trên dải đỏ */
+.info-resume-btn {
+  position: absolute;
+  left: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* nền pill cam */
+.resume-btn-bg {
+  display: block;
+  height: 56px;
+  width: auto;
+      margin: 12px 0 0 12px;
+}
+
+/* chữ Resume trắng đè lên giữa pill */
+.resume-btn-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 18px;
+  width: auto;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════
+   5. WHERE TO FIND ME
+══════════════════════════════════════ */
+.contact {
+  width: 841px;
+  background: #fff;
+  padding: 28px 40px 28px;
+  border-top: 1px solid #F0F0F0;
+}
+
+.contact-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #E63428;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: #444;
+  font-weight: 500;
+}
+
+.contact-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  color: #555;
+}
+
+/* ══════════════════════════════════════
+   6. KINH NGHIỆM — 2 cột
+══════════════════════════════════════ */
+.exp {
+  width: 841px;
+  background: #fff;
+  padding: 30px 32px 36px;
+  border-top: 1px solid #F0F0F0;
+}
+
+.exp-hd {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.exp-hd-pill {
+  display: inline-block;
+  background: #E63428;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 28px;
+  border-radius: 30px;
+}
+
+.exp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.exp-card {
+  padding: 4px 0;
+}
+
+.exp-date {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #E63428;
+  margin-bottom: 5px;
+  letter-spacing: 0.5px;
+}
+
+.exp-company {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #EC3E28;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.exp-role {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.exp-role.green  { background: #E8F5E9; color: #2E7D32; }
+.exp-role.orange { background: #FF6D00; color: #FFF0EB; }
+.exp-role.red    { background: #FDECEA; color: #C62828; }
+
+.exp-ul {
+  list-style: none;
+  padding: 0;
+}
+
+.exp-ul li {
+  font-size: 10px;
+  line-height: 1.75;
+  color: #555;
+  padding-left: 10px;
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.exp-ul li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: #BBB;
+}
+
+.exp-divider {
+  height: 1px;
+  background: #F0F0F0;
+  margin: 14px 0;
+}
+
+/* ══════════════════════════════════════
+   7. SKILL — bảng thông báo đỏ
+══════════════════════════════════════ */
+.skill {
+  width: 841px;
+  background: #F2EFEA;
+  padding: 36px 28px 52px;
+  position: relative;
+}
+
+/* cà chua lớn góc trên trái */
+.skill-tomato-big {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 110px;
+  z-index: 5;
+}
+
+/* thẻ đỏ bulletin board */
+.skill-board {
+  background-image: url('assets/skill/background.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: 18px;
+  padding: 48px 40px 42px;
+  display: flex;
+  flex-direction: column;
+  min-height: 440px;
+  position: relative;
+}
+
+/* thanh ngang "Skills ── Tools" — nằm giữa, lùi xuống dưới hình cà chua */
+.skill-board-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 68%;
+  position: absolute;
+  top: 35px;
+  left: 120px;
+}
+
+.skill-board-hd-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.skill-columns {
+  display: flex;
+  gap: 28px;
+  margin-top: 20px;
+}
+
+/* CỘT TRÁI: Skills */
+.skill-col-left {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.skill-sub-hd {
+  margin-bottom: 14px;
+  margin-top: 22px;
+}
+.skill-sub-hd:first-child { margin-top: 0; }
+.skill-sub-hd img { height: 24px; }
+
+.skill-tag-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stag {
+  height: 44px;
+  width: auto;
+  flex-shrink: 0;
+}
+.stag:nth-child(odd)  { transform: rotate(-1.8deg); }
+.stag:nth-child(even) { transform: rotate(1.4deg); }
+
+/* CỘT PHẢI: Tools */
+.skill-col-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.skill-creative-logos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-tool-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.skill-logo-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* thẻ trắng đằng sau nhóm logo Tools — ribbon đứng cạnh, nhô ra khỏi thẻ */
+.skill-tool-card-wrap {
+  position: relative;
+  width: 82%;
+}
+
+.skill-tool-ribbon {
+  position: absolute;
+  top: 86px;
+  right: -8px;
+  width: 22px;
+  height: auto;
+  z-index: 0;
+}
+
+.skill-tool-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 20px 14px;
+  box-sizing: border-box;
+  background-image: url('assets/skill/background_tool.png');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,0.22)) drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.slogo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.slogo-pair {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  width: 62%;
+}
+
+.slogo-pair .slogo {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  width: 100%;
+  object-fit: contain;
+}
+
+/* ══════════════════════════════════════
+   8. AUTO CASE STUDY — băng chạy + hero xe
+══════════════════════════════════════ */
+.auto-ticker {
+  width: 841px;
+  height: 60px;
+  background: #CC1F1F;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.auto-ticker-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 26px;
+  flex-shrink: 0;
+}
+
+.auto-ticker-item b {
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.auto-ticker-item .divider {
+  width: 2px;
+  height: 18px;
+  background: rgba(255,255,255,0.55);
+  display: inline-block;
+}
+
+.auto-ticker-item span {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* khoảng trắng đệm giữa ticker và hero */
+.auto-gap {
+  width: 841px;
+  height: 38px;
+  background: #fff;
+}
+
+/* hero: xe bên trái + thẻ text bên phải, nền đỏ caro */
+.auto-hero {
+  width: 841px;
+  min-height: 171px;
+  background: #CC1F1F;
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.auto-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 1px,
+      transparent 1px, transparent 34px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 1px,
+      transparent 1px, transparent 34px
+    );
+  pointer-events: none;
+}
+
+.auto-car {
+  position: relative;
+  z-index: 2;
+  width: 470px;
+  flex-shrink: 0;
+}
+
+.auto-card {
+  position: relative;
+  z-index: 3;
+  background: #CC1F1F;
+  border-radius:20px;
+  box-shadow: 0 16px 24px rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.2);
+  padding: 20px 26px;
+  margin-left: -26px;
+      margin-right: 15px;
+  flex: 1;
+}
+
+.auto-card p {
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.85;
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════
+   9. PLAN — Kế hoạch truyền thông 3M Auto Film
+══════════════════════════════════════ */
+.plan {
+  width: 841px;
+  background: #fff;
+}
+
+.plan-heading {
+  background: #CC1F1F;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 20px 34px;
+  margin-right: 47px;
+  margin-top: 15px;
+}
+
+.plan-body {
+  padding: 26px 34px 0;
+}
+
+.plan-list-title {
+  color: #AD0C0C;
+  font-size: 17px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 14px;
+}
+
+.plan-list p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #AD0C0C;
+  margin-bottom: 4px;
+}
+
+.plan-list b {
+  color: #AD0C0C;
+  font-weight: 800;
+}
+
+.plan-list strong {
+  color: #AD0C0C;
+  font-weight: 800;
+}
+
+.plan-role {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #CC1F1F;
+  border-radius: 18px;
+  margin: 26px 40px 34px;
+  padding: 16px 40px 26px;
+}
+
+.plan-role-pill {
+  background: #fff;
+  color: #CC1F1F;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 7px 28px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.plan-role p {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.75;
+  text-align: center;
+}
+
+.plan-casestudy {
+  width: 841px;
+  background: #fff;
+  padding: 10px 34px 40px;
+}
+
+.plan-casestudy img {
+  width: 100%;
+  display: block;
+}
+
+/* ══════════════════════════════════════
+   10. CASE STUDY: BABILALA
+══════════════════════════════════════ */
+.lala-ticker {
+  width: 841px;
+  height: 60px;
+  background: #E02F22;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.lala-ticker img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lala-gap {
+  width: 841px;
+  height: 38px;
+  background: #fff;
+}
+
+.lala-hero {
+  width: 841px;
+  min-height: 171px;
+  background: #E02F22;
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: visible;
+  margin-bottom: 46px;
+}
+
+.lala-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 1px,
+      transparent 1px, transparent 34px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 1px,
+      transparent 1px, transparent 34px
+    );
+  pointer-events: none;
+}
+
+.lala-logo {
+  position: absolute;
+  z-index: 4;
+  width: 340px;
+  left: 20px;
+  bottom: -36px;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,0.28));
+}
+
+.lala-card {
+  position: relative;
+  z-index: 3;
+  background: #E02F22;
+  border-radius: 20px;
+  box-shadow: 0 16px 24px rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.2);
+  padding: 20px 26px;
+  margin-left: 388px;
+  margin-right: 30px;
+  flex: 1;
+}
+
+.lala-card p {
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.75;
+  font-style: italic;
+}
+
+/* ══════════════════════════════════════
+   12. CAMPAIGN — Babilala
+══════════════════════════════════════ */
+.campaign-banner {
+  width: 841px;
+  background: #E02F22;
+  color: #fff;
+  padding: 24px 34px 28px;
+}
+
+.campaign-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.campaign-title {
+  font-size: 19px;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.campaign-body {
+  width: 841px;
+  background: #fff;
+  padding: 26px 34px 40px;
+}
+
+.campaign-key {
+  color: #E02F22;
+  font-size: 17px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 14px;
+}
+
+.campaign-sub {
+  font-size: 15px;
+  font-weight: 800;
+  color: #E02F22;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 14px;
+}
+
+.campaign-bullets {
+  margin-bottom: 24px;
+}
+
+.campaign-bullets p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #E02F22;
+  margin-bottom: 4px;
+}
+
+.campaign-bullets strong {
+  font-weight: 800;
+}
+
+.campaign-role {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #E02F22;
+  border-radius: 18px;
+  margin: 0 77px;
+  padding: 22px 30px 26px;
+}
+
+.campaign-role-pill {
+  background: #fff;
+  color: #E02F22;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 9px 26px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.campaign-role-pill.second {
+  margin-top: 18px;
+}
+
+.campaign-role-text {
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.campaign-panel {
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.5);
+  margin-top: 22px;
+  padding: 24px 28px;
+  display: flex;
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+.campaign-panel-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.campaign-panel-col .lvl1 {
+  font-size: 12px;
+  font-weight: 800;
+  color: #E02F22;
+  margin-bottom: 6px;
+}
+
+.campaign-panel-col .lvl2 {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #E02F22;
+  margin-bottom: 5px;
+  padding-left: 14px;
+}
+
+/* ══════════════════════════════════════
+   13. BABILALA — report stack & content samples
+══════════════════════════════════════ */
+.lala-report {
+  width: 841px;
+  background: #fff;
+  padding: 0 34px;
+}
+
+.lala-report img {
+  width: 100%;
+  display: block;
+}
+
+.lala-content-hd {
+  color: #E02F22;
+  font-size: 17px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin: 34px 34px 14px;
+}
+
+.lala-social {
+  width: 841px;
+  padding: 0 34px;
+}
+
+.lala-social img {
+  width: 100%;
+  display: block;
+}
+
+.lala-pr-row {
+  display: flex;
+  gap: 16px;
+  padding: 0 34px;
+}
+
+.lala-pr-row img {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  display: block;
+}
+
+.lala-pr-full {
+  width: 841px;
+  padding: 16px 34px 44px;
+}
+
+.lala-pr-full img {
+  width: 100%;
+  display: block;
+}
+
+/* ══════════════════════════════════════
+   14. CASE STUDY: MONKEY JUNIOR
+══════════════════════════════════════ */
+.monkey-ticker {
+  width: 841px;
+  height: 60px;
+  background: #EC3E28;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.monkey-ticker img {
+  height: 34px;
+  width: auto;
+  flex-shrink: 0;
+  margin: 0 28px;
+}
+
+.monkey-gap {
+  width: 841px;
+  height: 38px;
+  background: #fff;
+}
+
+.monkey-hero {
+  width: 841px;
+  min-height: 196px;
+  background: #EC3E28;
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: visible;
+  margin-bottom: 46px;
+  padding-left: 370px;
+}
+
+.monkey-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 1px,
+      transparent 1px, transparent 34px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 1px,
+      transparent 1px, transparent 34px
+    );
+  pointer-events: none;
+}
+
+.monkey-logo {
+    position: absolute;
+    z-index: 4;
+    width: 390px;
+    left: 20px;
+    bottom: -83px;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,0.28));
+}
+
+.monkey-card {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #EC3E28;
+  border-radius: 20px;
+  box-shadow: 0 16px 24px rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.2);
+  padding: 24px 26px 18px;
+  width: 400px;
+  max-width: 100%;
+  margin: 0 auto;
+  flex: none;
+}
+
+.monkey-card-pill {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-block;
+  background: #fff;
+  color: #EC3E28;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 22px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.monkey-card p {
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.7;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+/* ══════════════════════════════════════
+   15. CAMPAIGN — Monkey Junior
+══════════════════════════════════════ */
+.mk-campaign-banner {
+  width: 841px;
+  background: #EC3E28;
+  color: #fff;
+  padding: 24px 34px 28px;
+}
+
+.mk-campaign-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.mk-campaign-title {
+  font-size: 19px;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.mk-campaign-body {
+  width: 841px;
+  background: #fff;
+  padding: 26px 34px 0;
+}
+
+.mk-campaign-hd {
+  color: #EC3E28;
+  font-size: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+}
+
+.mk-campaign-block {
+  margin-bottom: 22px;
+}
+
+.mk-campaign-block p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #EC3E28;
+  margin-bottom: 4px;
+}
+
+.mk-campaign-block strong {
+  font-weight: 800;
+}
+
+.mk-campaign-role {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #EC3E28;
+  border-radius: 18px;
+  margin: 0 77px 40px;
+  padding: 22px 30px 26px;
+}
+
+.mk-campaign-role-pill {
+  background: #fff;
+  color: #EC3E28;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 9px 26px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+
+.mk-role-cols {
+  width: 100%;
+  display: flex;
+  gap: 24px;
+}
+
+.mk-role-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.mk-role-col .lvl1 {
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.mk-role-col .lvl2 {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 5px;
+  padding-left: 14px;
+}
+
+/* ══════════════════════════════════════
+   16. MONKEY JUNIOR — report & content samples
+══════════════════════════════════════ */
+.mk-report {
+  width: 841px;
+  background: #fff;
+  padding: 0 34px;
+}
+
+.mk-report img {
+  width: 100%;
+  display: block;
+}
+
+.mk-content-hd {
+  color: #EC3E28;
+  font-size: 17px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin: 34px 34px 14px;
+}
+
+.mk-pr {
+  width: 841px;
+  background: #fff;
+  padding: 0 34px 44px;
+}
+
+.mk-pr img {
+  width: 100%;
+  display: block;
+}
+
+/* ══════════════════════════════════════
+   17. CASE STUDY: MIAKET
+══════════════════════════════════════ */
+.miaket-ticker {
+  width: 841px;
+  height: 60px;
+  background: #FF4133;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.miaket-ticker img {
+  height: 36px;
+  width: auto;
+  flex-shrink: 0;
+  margin: 0 28px;
+}
+
+.miaket-gap {
+  width: 841px;
+  height: 38px;
+  background: #fff;
+}
+
+.miaket-hero {
+  width: 841px;
+  min-height: 193px;
+  background: #FF4133;
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: visible;
+  margin-bottom: 46px;
+}
+
+.miaket-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 1px,
+      transparent 1px, transparent 34px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.16) 0, rgba(255,255,255,0.16) 1px,
+      transparent 1px, transparent 34px
+    );
+  pointer-events: none;
+}
+
+.miaket-logo {
+  position: absolute;
+  z-index: 4;
+  width: 400px;
+  left: 20px;
+  bottom: -142px;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,0.28));
+}
+
+.miaket-card {
+  position: relative;
+  z-index: 3;
+  background: #FF4133;
+  border-radius: 20px;
+  box-shadow: 0 16px 24px rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.2);
+  padding: 20px 26px;
+  margin-left: 400px;
+  margin-right: 30px;
+  flex: 1;
+}
+
+.miaket-card .lead {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.miaket-card p {
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════
+   18. CAMPAIGN — Miaket Dance Challenge
+══════════════════════════════════════ */
+.miaket-campaign-banner {
+  width: 841px;
+  background: #FF4133;
+  color: #fff;
+  padding: 14px 34px;
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.miaket-campaign-body {
+  width: 841px;
+  background: #fff;
+  padding: 26px 34px 0;
+}
+
+.miaket-campaign-block {
+  margin-bottom: 22px;
+}
+
+.miaket-campaign-hd {
+  color: #FC5454;
+  font-size: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 6px;
+}
+
+.miaket-campaign-block p {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #FC5454;
+}
+
+.miaket-campaign-block strong {
+  font-weight: 800;
+}
+
+.miaket-campaign-img {
+  width: 841px;
+  background: #fff;
+  padding: 0 34px 44px;
+}
+
+.miaket-campaign-img img {
+  width: 100%;
+  display: block;
+}
+
+/* ══════════════════════════════════════
+   19. FOOTER
+══════════════════════════════════════ */
+.footer {
+  width: 841px;
+  background: #fff;
+}
+
+.footer img {
+  width: 100%;
+  display: block;
+  margin-top:75px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ 1. HEADER ══════════════════════════════════════ -->
+<section class="hdr">
+  <div class="hdr-card">
+    <span class="hdr-category">Content Marketing</span>
+
+    <!-- PORTFOLIO wordmark -->
+    <img class="hdr-wordmark" src="assets/header/portfilio.png" alt="PORTFOLIO">
+
+    <!--
+      Sticker: name_background.png = nền cam không có text
+      → overlay "PHUONG ANH BUI" sát trái + "2026" sát phải bên trong ảnh
+      → star.png đặt ở góc dưới trái của sticker
+    -->
+    <div class="hdr-sticker-wrap">
+      <div class="hdr-sticker-inner">
+        <img class="hdr-sticker-img" src="assets/header/name_background.png" alt="">
+        <div class="hdr-sticker-texts">
+          <span class="hdr-sticker-name">PHUONG ANH BUI</span>
+          <span class="hdr-year">2026</span>
+        </div>
+        <img class="hdr-star" src="assets/header/star.png" alt="">
+      </div>
+    </div>
+
+    <!-- mũi tên con trỏ đen bên phải -->
+    <div class="hdr-cursor"></div>
+
+    <!-- băng keo đỏ nằm tại đường viền bottom của card -->
+    <img class="hdr-tape" src="assets/header/image.png" alt="">
+  </div>
+</section>
+
+<!-- ══ 2. TICKER ══════════════════════════════════════ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">CONTENT MARKETING · CONTENT MARKETING · CONTENT MARKETING · CONTENT MARKETING · CONTENT MARKETING · CONTENT MARKETING ·&nbsp;</span>
+    <span class="ticker-item">CONTENT MARKETING · CONTENT MARKETING · CONTENT MARKETING · CONTENT MARKETING · CONTENT MARKETING · CONTENT MARKETING ·&nbsp;</span>
+  </div>
+</div>
+
+<!-- ══ 3. INFO ════════════════════════════════════════ -->
+<!-- Spec: bg=#f2f2f2 | banner top=156 h=196 | avatar x=30 y=47 | bio left=394 top=138 | strip bottom h=58 -->
+<section class="info">
+
+  <!-- băng cam + lưới caro -->
+  <div class="info-banner"></div>
+
+  <!-- cột trái: avatar card -->
+  <div class="info-photo">
+    <div class="info-avatar-frame">
+      <img class="info-avatar-bg" src="assets/infor/avatar_background.png" alt="">
+      <img class="info-avatar" src="assets/infor/avatar.png" alt="Phuong Anh Bui">
+    </div>
+  </div>
+
+  <!-- bio card bên phải -->
+  <div class="info-body">
+    <div class="info-bio">
+      Tôi tin rằng content tốt không chỉ kể câu chuyện hay — mà còn phải làm được việc. Trong 6 năm qua, tôi đã xây dựng chiến lược nội dung đa kênh, phát triển thương hiệu và dẫn dắt đội ngũ sáng tạo với một nguyên tắc nhất quán: kết nối thật sự giữa thương hiệu và người dùng, thông qua nội dung có hệ thống, có thể đo lường và tối ưu liên tục.
+      <br><br>
+      Mỗi dự án tôi dẫn dắt đều bắt đầu từ câu hỏi: <strong>business cần gì, và người dùng thực sự muốn gì?</strong>
+    </div>
+  </div>
+
+
+</section>
+
+<!-- ══ 4. INSIGHTS ════════════════════════════════════ -->
+<div class="insights-divider">
+  <img src="assets/infor/layer_under_info.png" alt="">
+  <!-- button = pill cam (image_in_layer_under_info.png) + chữ trắng (resume.png) đè lên -->
+  <a class="info-resume-btn" href="#">
+    <img class="resume-btn-bg" src="assets/infor/image_in_layer_under_info.png" alt="">
+    <img class="resume-btn-text" src="assets/infor/resume.png" alt="Résumé">
+  </a>
+</div>
+<div class="insights">
+  <img src="assets/infor/insight_custom.png" alt="Điều tôi mang lại">
+  <img src="assets/infor/insight_custom_2.png" alt="Quá trình học tập">
+</div>
+
+<!-- ══ 5. WHERE TO FIND ME ════════════════════════════ -->
+<section class="contact">
+  <div class="contact-title">Where to find me</div>
+  <div class="contact-row">
+    <div class="contact-item">
+      <div class="contact-icon">✉</div>
+      buiphuonganh.28998@gmail.com
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">☎</div>
+      0397825863
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">f</div>
+      facebook.com/buiphuonganh
+    </div>
+  </div>
+</section>
+
+<!-- ══ 6. KINH NGHIỆM ════════════════════════════════ -->
+<section class="exp">
+  <div class="exp-hd">
+    <span class="exp-hd-pill">KINH NGHIỆM</span>
+  </div>
+
+  <div class="exp-grid">
+
+    <!-- Cột trái — job 1 -->
+    <div class="exp-card">
+      <div class="exp-date">05/2021 – 11/2021</div>
+      <div class="exp-company">Công Ty Cổ Phần Early Start</div>
+      <span class="exp-role orange">Brand Marketing Executive</span>
+      <ul class="exp-ul">
+        <li>Tiếp nhận và quản lý kênh YouTube Monkey Junior từ ~30k–60k subscribers, tăng trưởng lên 120k subscribers trong vòng 6 tháng — tăng trưởng 2–4x nhờ tối ưu lịch đăng tải, SEO video và định hướng nội dung phù hợp từng nhóm phụ huynh.</li>
+        <li>Phụ trách toàn bộ quy trình sản xuất video — lên kịch bản, tổ chức sản xuất, đăng tải, theo dõi và tối ưu hiệu suất; duy trì tăng trưởng view thực tế không phụ thuộc paid traffic.</li>
+        <li>Tham gia triển khai campaign ra mắt Siêu ứng dụng Monkey Junior ver 2.0 — phụ trách sản xuất nội dung truyền thông đa kênh (Fanpage, YouTube, Website) đồng bộ thông điệp xuyên suốt chiến dịch.</li>
+        <li>Xây dựng và quản lý nội dung Fanpage, Website — copywriting, định hướng hình ảnh, lên lịch đăng tải phù hợp brand strategy hướng đến phụ huynh có con 0–10 tuổi.</li>
+      </ul>
+    </div>
+
+    <!-- Cột phải — job 2 -->
+    <div class="exp-card">
+      <div class="exp-date">11/2021 – 06/2023</div>
+      <div class="exp-company">Công Ty Cổ Phần Giáo Dục Educa</div>
+      <span class="exp-role orange">Marketing Executive</span>
+      <ul class="exp-ul">
+        <li>Xây dựng và vận hành content strategy đa kênh (Facebook, YouTube, TikTok) — định hướng tone of voice, content pillar, lịch đăng tải; 15–20 nội dung ads/social/tuần hướng đến phụ huynh có con 3–10 tuổi.</li>
+        <li>Phát triển cộng đồng Facebook Group "Giỏi Tiếng Anh Từ Bé Cùng Babilala Class" lên ~19.000 thành viên; minigame viral đạt 120.000 lượt tương tác/post.</li>
+        <li>Lên ý tưởng và triển khai campaign hàng tháng (awareness, lead gen, conversion) — sản xuất 6–10 concept ads/tháng, campaign hiệu quả đạt 2.000–5.000 leads/tháng.</li>
+        <li>Triển khai chiến dịch hợp tác Influencer/KOL lĩnh vực parenting &amp; giáo dục; tổ chức 10+ sự kiện/năm (workshop, webinar, event ra mắt tính năng).</li>
+        <li>Quản lý team content &amp; freelancer (copywriter, designer, video editor) — phân công, review, xây dựng brief template và quy trình duyệt nội dung.</li>
+      </ul>
+    </div>
+
+    <!-- Cột trái — job 3 -->
+    <div class="exp-card">
+      <div class="exp-divider"></div>
+      <div class="exp-date">06/2023 – 09/2023</div>
+      <div class="exp-company">Công Ty Cổ Phần Kỹ Thuật Dịch Vụ Thành Công TST</div>
+      <span class="exp-role orange">Chuyên Viên Marketing</span>
+      <ul class="exp-ul">
+        <li>Tự xây dựng chiến lược và sản xuất toàn bộ nội dung đa kênh (Facebook, YouTube) — tăng trưởng organic +45% sau 6 tháng, tỷ lệ tương tác trung bình 4–6%/bài.</li>
+        <li>Phụ trách nội dung truyền thông cho 10+ sự kiện/năm — mỗi sự kiện thu hút 50–200 đại lý tham dự.</li>
+        <li>Biên soạn và phân phối 30+ bài PR/năm trên các báo điện tử lớn; rút ngắn thời gian xử lý xuống 3–5 ngày/bài.</li>
+        <li>Xây dựng quy trình xử lý khủng hoảng truyền thông, soạn thảo statement chính thức và kiểm soát thông điệp đa kênh.</li>
+      </ul>
+    </div>
+
+    <!-- Cột phải — job 4 -->
+    <div class="exp-card">
+      <div class="exp-divider"></div>
+      <div class="exp-date">10/2023 – 04/2024</div>
+      <div class="exp-company">Công Ty Cổ Phần Công Nghệ Meerkat</div>
+      <span class="exp-role orange">Content Marketing Lead</span>
+      <ul class="exp-ul">
+        <li>Kiến tạo chiến lược nội dung 360° và kế hoạch truyền thông đa kênh — bao gồm Social Media, Mobile In-app, PR và Community — đảm bảo nhất quán thông điệp thương hiệu.</li>
+        <li>Xây dựng và dẫn dắt đội ngũ Content &amp; Creative 5–8 người: phân công, mentoring và đặt KPI cá nhân theo OKR hàng quý.</li>
+        <li>Chủ trì vận hành các chiến dịch marketing 360; brief đến execution — đảm bảo nhất quán thông điệp thương hiệu.</li>
+        <li>Dẫn dắt tăng trưởng 200% traffic Mobile In-app và 120% qualified lead trong vòng 6 tháng.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ 7. SKILL ═══════════════════════════════════════ -->
+<section class="skill">
+
+  <!-- cà chua lớn góc trên trái -->
+  <img class="skill-tomato-big" src="assets/skill/big_tomato.png" alt="">
+
+  <!-- bảng đỏ bulletin board -->
+  <div class="skill-board">
+
+    <!-- thanh tiêu đề: Skills ── Tools, nằm giữa, dưới hình cà chua -->
+    <div class="skill-board-hd">
+      <span class="skill-board-hd-label">Skills</span>
+      <span class="skill-board-hd-label">Tools</span>
+    </div>
+
+    <div class="skill-columns">
+
+    <!-- CỘT TRÁI: Skills -->
+    <div class="skill-col-left">
+
+      <!-- nhóm Strategy -->
+      <div class="skill-sub-hd">
+        <img src="assets/skill/strategy.png" alt="Strategy">
+      </div>
+      <div class="skill-tag-row">
+        <img class="stag" src="assets/skill/content_strategy.png" alt="Content Strategy">
+        <img class="stag" src="assets/skill/brand_storytelling.png" alt="Brand Storytelling">
+      </div>
+      <div class="skill-tag-row">
+        <img class="stag" src="assets/skill/seo_content.png" alt="SEO Content">
+        <img class="stag" src="assets/skill/campaign_planning.png" alt="Campaign Planning">
+      </div>
+      <div class="skill-tag-row">
+        <img class="stag" src="assets/skill/analytics.png" alt="Analytics">
+      </div>
+
+      <!-- nhóm Social -->
+      <div class="skill-sub-hd">
+        <img src="assets/skill/social.png" alt="Social">
+      </div>
+      <div class="skill-tag-row">
+        <img class="stag" src="assets/skill/metaAds.png" alt="Meta Ads Manager">
+        <img class="stag" src="assets/skill/ticktokAds.png" alt="TikTok Ads">
+      </div>
+      <div class="skill-tag-row">
+        <img class="stag" src="assets/skill/community.png" alt="Community Management">
+        <img class="stag" src="assets/skill/kolManagement.png" alt="KOL Management">
+      </div>
+    </div>
+
+    <!-- CỘT PHẢI: Tools -->
+    <div class="skill-col-right">
+
+      <!-- Creative: CapCut + Figma + Canva -->
+      <div class="skill-tool-group">
+        <div class="skill-sub-hd" style="margin-top:0">
+          <!-- "Creative" — text label vì không có asset riêng -->
+          <span class="creative-line" style="font-size:12px;font-weight:700;color:#EC3E28;letter-spacing:1px;text-transform:uppercase;">Creative</span>
+        </div>
+        <img style="width:60%;height:auto;display:block" src="assets/skill/creativeLogo.png" alt="CapCut · Figma · Canva">
+      </div>
+
+      <!-- Tools: logos -->
+      <div class="skill-tool-group">
+        <div class="skill-sub-hd">
+          <img src="assets/skill/tools.png" alt="Tools">
+        </div>
+        <div class="skill-tool-card-wrap">
+          <img class="skill-tool-ribbon" src="assets/skill/vector_backgroud_tool.png" alt="">
+          <div class="skill-tool-card">
+            <div class="slogo-pair">
+              <img class="slogo md" src="assets/skill/gg_analytics_logo.png" alt="Google Analytics">
+              <img class="slogo md" src="assets/skill/gg_sheet_logo.png" alt="Google Sheets">
+            </div>
+            <div class="slogo-pair">
+              <img class="slogo md" src="assets/skill/notion_logo.png" alt="Notion">
+              <img class="slogo md" src="assets/skill/trello_logo.png" alt="Trello">
+            </div>
+            <div class="slogo-pair">
+              <img class="slogo sm" src="assets/skill/chatgpt_logo.png" alt="ChatGPT">
+              <img class="slogo sm" src="assets/skill/claude_logo.png" alt="Claude">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ 8. CASE STUDY: 3M AUTOFILM ═══════════════════════ -->
+<section class="auto-ticker">
+  <div class="ticker-track">
+    <span class="auto-ticker-item"><b>3M</b><i class="divider"></i><span>AutoFilm</span></span>
+    <span class="auto-ticker-item"><b>3M</b><i class="divider"></i><span>AutoFilm</span></span>
+    <span class="auto-ticker-item"><b>3M</b><i class="divider"></i><span>AutoFilm</span></span>
+    <span class="auto-ticker-item"><b>3M</b><i class="divider"></i><span>AutoFilm</span></span>
+    <span class="auto-ticker-item"><b>3M</b><i class="divider"></i><span>AutoFilm</span></span>
+    <span class="auto-ticker-item"><b>3M</b><i class="divider"></i><span>AutoFilm</span></span>
+    <span class="auto-ticker-item"><b>3M</b><i class="divider"></i><span>AutoFilm</span></span>
+    <span class="auto-ticker-item"><b>3M</b><i class="divider"></i><span>AutoFilm</span></span>
+  </div>
+</section>
+
+<div class="auto-gap"></div>
+
+<section class="auto-hero">
+  <img class="auto-car" src="assets/3mAuto/car.png" alt="3M Autofilm">
+  <div class="auto-card">
+    <p>TST hợp tác độc quyền với 3M để phân phối phim cách nhiệt 3M Autofilm tại toàn bộ đại lý Hyundai Thành Công. Campaign nhằm tái định vị 3M là thương hiệu phim cách nhiệt số 1 và thúc đẩy chủ xe Hyundai dán phim ngay tại showroom.</p>
+  </div>
+</section>
+
+<!-- ══ 9. PLAN — Kế hoạch truyền thông 3M Auto Film ═════ -->
+<section class="plan">
+  <div class="plan-heading">Kế hoạch truyền thông 3M Auto Film <span>| TST</span></div>
+
+  <div class="plan-body">
+    <h3 class="plan-list-title">Các hạng mục triển khai</h3>
+    <div class="plan-list">
+      <p><b>Báo chí:</b> <strong>Booking 5 báo</strong> (VnExpress, Otofun, Otosaigon, Danhgiaxe) + <strong>5 bài pitching</strong> earned media.</p>
+      <p><b>KOL TikTok:</b> <strong>Phúc Thành 22</strong> (469K followers) + <strong>Thế Đạt Cartimes</strong> (50,2K followers) — 2 clip với 2 angle khác nhau.</p>
+      <p><b>YouTube:</b> <strong>Autopro</strong> (661K followers) — 1 clip đánh giá chuyên sâu.</p>
+      <p><b>Cộng đồng:</b> <strong>Seeding tại Otofun</strong> (301,5K), <strong>Otosaigon</strong> (175,7K) + <strong>5–6 hội nhóm Hyundai chuyên biệt</strong> (tổng ~955K thành viên), <strong>250 bình luận</strong> seeding.</p>
+      <p><b>Fanpage:</b> <strong>Autodaily</strong> (534K) + <strong>trang TST/3M.</strong></p>
+      <p><b>Banner:</b> <strong>Masthead Autoblog 7 ngày.</strong></p>
+    </div>
+
+    <div class="plan-role">
+      <span class="plan-role-pill">Vai trò</span>
+      <p>PIC chính phía TST — làm việc trực tiếp với agency, phê duyệt chiến lược, định hướng nội dung và giám sát toàn bộ triển khai.</p>
+    </div>
+  </div>
+</section>
+
+<div class="plan-casestudy">
+  <img src="assets/3mAuto/casestudy.png" alt="Case Study: Kế hoạch truyền thông 3M Auto Film x TST">
+</div>
+
+<!-- ══ 11. CASE STUDY: BABILALA ═══════════════════════════ -->
+<section class="lala-ticker">
+  <img src="assets/lala/babilala.png" alt="Babilala">
+</section>
+
+<div class="lala-gap"></div>
+
+<section class="lala-hero">
+  <img class="lala-logo" src="assets/lala/babilala_logo.png" alt="Babilala">
+  <div class="lala-card">
+    <p>Ứng dụng Babi đem lại hiệu quả vượt trội về việc học tiếng Anh cho bé so với bạn bè đồng trang lứa.</p>
+  </div>
+</section>
+
+<!-- ══ 12. CAMPAIGN — Babilala ════════════════════════════ -->
+<section class="campaign-banner">
+  <span class="campaign-label">Campaign</span>
+  <div class="campaign-title">"Giỏi tiếng Anh từ bé, tấm bé rạng tương lai"</div>
+</section>
+
+<div class="campaign-body">
+  <h3 class="campaign-key">Key message</h3>
+  <p class="campaign-sub">Bước khởi đầu cho việc học tiếng Anh của trẻ đem lại hiệu quả vượt trội</p>
+
+  <div class="campaign-bullets">
+    <p>- <strong>Tăng nhận diện</strong> thương hiệu.</p>
+    <p>- <strong>Tiếp cận phụ huynh</strong> đang có con trong độ tuổi từ 2-10.</p>
+    <p>- <strong>Thu thập lead tuyển sinh.</strong></p>
+  </div>
+
+  <div class="campaign-role">
+    <span class="campaign-role-pill">Vai trò</span>
+    <p class="campaign-role-text">PR MKT, Content ads, Quản lý KOL, Social community management</p>
+
+    <span class="campaign-role-pill second">Các kênh triển khai</span>
+    <p class="campaign-role-text">Youtube, GG, Facebook, Social seeding, KOC, Group cộng đồng (Mini Game)</p>
+
+    <div class="campaign-panel">
+      <div class="campaign-panel-col">
+        <p class="lvl1">• Xây dựng kế hoạch nội dung truyền thông</p>
+        <p class="lvl1">• Làm việc với KOL/KOC:</p>
+        <p class="lvl2">* Booking KOL phù hợp</p>
+        <p class="lvl2">* Xây dựng brief nội dung</p>
+        <p class="lvl2">* Theo dõi tiến độ và hiệu quả đăng bài</p>
+        <p class="lvl1">• Tổ chức mini game/cuộc thi:</p>
+        <p class="lvl2">* Cuộc thi ảnh cho phụ huynh và học sinh</p>
+        <p class="lvl2">* Xây dựng thể lệ</p>
+      </div>
+      <div class="campaign-panel-col">
+        <p class="lvl1">• Viết content quảng cáo Facebook</p>
+        <p class="lvl1">• Quản lý social community:</p>
+        <p class="lvl2">* Đăng bài trong các group phụ huynh</p>
+        <p class="lvl2">* Tương tác, trả lời bình luận</p>
+        <p class="lvl2">* Seeding nội dung theo chủ đề</p>
+        <p class="lvl2" style="margin-top:20px">* Truyền thông và tổng hợp kết quả</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lala-report">
+  <img src="assets/lala/image.png" alt="Tổng quát kênh Seeding">
+  <img src="assets/lala/image_copy.png" alt="Campaign truyền thông Babilala">
+  <img src="assets/lala/image_2.png" alt="Tỷ lệ chuyển đổi trên page của Hà Nội">
+  <img src="assets/lala/image_3.png" alt="Tỷ lệ số tìm kiếm tự nhiên của Hà Nội">
+  <img src="assets/lala/image_4.png" alt="Chuỗi cuộc thi">
+</div>
+
+<h3 class="lala-content-hd">Content social post</h3>
+<div class="lala-social">
+  <img src="assets/lala/image_5.png" alt="Content Social Post">
+</div>
+
+<h3 class="lala-content-hd">Content PR</h3>
+<div class="lala-pr-row">
+  <img src="assets/lala/image_6.png" alt="Những băn khoăn của cha mẹ khi cho trẻ học tiếng Anh khi còn nhỏ?">
+  <img src="assets/lala/image_7.png" alt="Nhìn lại năm 2021 của Babilala">
+</div>
+<div class="lala-pr-full">
+  <img src="assets/lala/image_8.png" alt="5 ưu điểm của khóa học tiếng Anh trẻ em trên Babilala">
+</div>
+
+<!-- ══ CASE STUDY: MONKEY JUNIOR ══════════════════════════ -->
+<section class="monkey-ticker">
+  <div class="ticker-track">
+    <img src="assets/monkey/monkey.png" alt="Monkey Junior">
+    <img src="assets/monkey/monkey.png" alt="Monkey Junior">
+    <img src="assets/monkey/monkey.png" alt="Monkey Junior">
+    <img src="assets/monkey/monkey.png" alt="Monkey Junior">
+    <img src="assets/monkey/monkey.png" alt="Monkey Junior">
+    <img src="assets/monkey/monkey.png" alt="Monkey Junior">
+    <img src="assets/monkey/monkey.png" alt="Monkey Junior">
+    <img src="assets/monkey/monkey.png" alt="Monkey Junior">
+  </div>
+</section>
+
+<div class="monkey-gap"></div>
+
+<section class="monkey-hero">
+  <img class="monkey-logo" src="assets/monkey/monkey_logo.png" alt="Monkey Junior">
+  <div class="monkey-card">
+    <span class="monkey-card-pill">Thị trường Việt Nam</span>
+    <p>- Tái định vị thương hiệu Monkey Junior: Monkey Junior là ứng dụng học tiếng Anh số 1 cho trẻ mới bắt đầu.</p>
+    <p>- Ra mắt sản phẩm mới Monkey Junior với những đặc điểm nổi bật hơn bản cũ.</p>
+  </div>
+</section>
+
+<!-- ══ CAMPAIGN — Monkey Junior ═══════════════════════════ -->
+<section class="mk-campaign-banner">
+  <span class="mk-campaign-label">Campaign</span>
+  <div class="mk-campaign-title">Ra mắt Monkey Junior phiên bản mới</div>
+</section>
+
+<div class="mk-campaign-body">
+  <div class="mk-campaign-block">
+    <h3 class="mk-campaign-hd">Mục đích tổ chức:</h3>
+    <p>- <strong>Tái định vị thương hiệu Monkey Junior:</strong> Monkey Junior là ứng dụng học tiếng Anh số 1 cho trẻ mới bắt đầu.</p>
+    <p>- Ra mắt sản phẩm mới Monkey Junior với những đặc điểm nổi bật hơn bản cũ.</p>
+  </div>
+
+  <div class="mk-campaign-block">
+    <h3 class="mk-campaign-hd">Kết quả kỳ vọng:</h3>
+    <p>- <strong>85% người dùng hiện tại update lên phiên bản 3.0</strong> (đối với người dùng tương tác với app - tính từ 4/7, có activate tài khoản >> làm việc với a Nam để có dashboard báo cáo trong tệp đã update).</p>
+    <p>- <strong>Tăng awareness</strong> về MJ là ứng dụng học tiếng Anh số 1 cho trẻ mới bắt đầu.</p>
+  </div>
+
+  <div class="mk-campaign-block">
+    <h3 class="mk-campaign-hd">Kênh truyền thông:</h3>
+    <p><strong>1. Owned Media</strong> (Fanpage, group, website, email, In-app, YouTube, TikTok)</p>
+    <p><strong>2. Paid Media</strong> (FB ads, PR, trang tuyển dụng, social seeding, KOLs)</p>
+    <p><strong>3. Earned Media</strong> (WoM, bài đưa tin từ báo nhỏ theo báo lớn)</p>
+  </div>
+
+  <div class="mk-campaign-role">
+    <span class="mk-campaign-role-pill">Vai trò</span>
+    <div class="mk-role-cols">
+      <div class="mk-role-col">
+        <p class="lvl1">• Xây dựng kế hoạch nội dung truyền thông</p>
+        <p class="lvl1">• Xây dựng Kế hoạch YouTube (các video cần có)</p>
+        <p class="lvl1">• Tổ chức mini game/cuộc thi:</p>
+        <p class="lvl2">* Cuộc thi ảnh cho phụ huynh và học sinh</p>
+        <p class="lvl2">* Truyền thông và tổng hợp kết quả</p>
+        <p class="lvl2">* Xây dựng thể lệ</p>
+      </div>
+      <div class="mk-role-col">
+        <p class="lvl1">• Chuỗi 30 vid cần có xuyên suốt chiến dịch</p>
+        <p class="lvl1">• Quản lý social community:</p>
+        <p class="lvl2">* Đăng bài trong các group phụ huynh</p>
+        <p class="lvl2">* Tương tác, trả lời bình luận</p>
+        <p class="lvl2">* Seeding nội dung theo chủ đề</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-report">
+  <img src="assets/monkey/image.png" alt="Kết quả chiến dịch Ra mắt Monkey Junior 3.0">
+  <img src="assets/monkey/image_2.png" alt="Reach & Engagement theo Campaign">
+</div>
+
+<h3 class="mk-content-hd">Content PR</h3>
+<div class="mk-pr">
+  <img src="assets/monkey/image_3.png" alt="Con ham học tiếng Anh nhờ Sticker trong Monkey Junior 3.0 mới">
+  <img src="assets/monkey/image_4.png" alt="Thực hư công việc 100 triệu/tháng dành cho mẹ bỉm?">
+</div>
+
+<!-- ══ CASE STUDY: MIAKET ═════════════════════════════════ -->
+<section class="miaket-ticker">
+  <div class="ticker-track">
+    <img src="assets/miaket/miaket.png" alt="Miaket">
+    <img src="assets/miaket/miaket.png" alt="Miaket">
+    <img src="assets/miaket/miaket.png" alt="Miaket">
+    <img src="assets/miaket/miaket.png" alt="Miaket">
+    <img src="assets/miaket/miaket.png" alt="Miaket">
+    <img src="assets/miaket/miaket.png" alt="Miaket">
+    <img src="assets/miaket/miaket.png" alt="Miaket">
+    <img src="assets/miaket/miaket.png" alt="Miaket">
+  </div>
+</section>
+
+<div class="miaket-gap"></div>
+
+<section class="miaket-hero">
+  <img class="miaket-logo" src="assets/miaket/miaket_logo.png" alt="Miaket">
+  <div class="miaket-card">
+    <p class="lead">Lan tỏa thông điệp của chiến dịch</p>
+    <p>Khẳng định Miaket là sàn thương mại điện tử giao dịch dạng C to C ra đời với mục tiêu sẽ trở thành thị trường mua bán hàng 2nd hàng đầu Việt Nam. Ở đây sẽ cho phép người mua và người bán tại những địa điểm gần nhau 1 cách dễ dàng bằng cách gặp mặt trực tiếp để giao dịch.</p>
+  </div>
+</section>
+
+<!-- ══ CAMPAIGN — Miaket Dance Challenge ══════════════════ -->
+<div class="miaket-campaign-banner">Cuộc thi: Dance Challenge cùng Miaket</div>
+
+<div class="miaket-campaign-body">
+  <div class="miaket-campaign-block">
+    <h3 class="miaket-campaign-hd">Mục đích</h3>
+    <p><strong>Tăng lượng khách hàng mới</strong> tham gia trải nghiệm Miaket trên ứng dụng.</p>
+  </div>
+
+  <div class="miaket-campaign-block">
+    <h3 class="miaket-campaign-hd">Đối tượng tham gia</h3>
+    <p><strong>Tất cả các đối tượng</strong> trên nền tảng tiktok.</p>
+  </div>
+</div>
+
+<div class="miaket-campaign-img">
+  <img src="assets/miaket/image.png" alt="Kết quả bài viết chiến dịch Dance Challenge cùng Miaket">
+</div>
+
+<!-- ══ FOOTER ═════════════════════════════════════════════ -->
+<section class="footer">
+  <img src="assets/miaket/footer.png" alt="Thank you, let's connect">
+</section>
+
+</div>
+</body>
+</html>
